@@ -2,7 +2,22 @@ const Event = require("./eventsModel");
 
 const getEvents = async (req, res) => {
   try {
-    const events = await Event.find();
+
+    const filterObject = {};
+
+    // minPrice and maxPrice
+    // $gte - greater than or equal to
+    // $lte - less than or equal to
+
+    // what if the user only enters one price query?
+    // for example, they just give a minPrice, no maxPrice
+    // how can we make that work?
+    filterObject.price = {
+      $gte: req.query.minPrice,
+      $lte: req.query.maxPrice
+    }
+
+    const events = await Event.find(filterObject);
     res.json(events);
   } catch (error) {
     res.status(500).json({ message: error.message });
