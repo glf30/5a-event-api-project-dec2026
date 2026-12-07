@@ -13,8 +13,10 @@ const getEvents = async (req, res) => {
     // for example, they just give a minPrice, no maxPrice
     // how can we make that work?
     filterObject.price = {
-      $gte: req.query.minPrice,
-      $lte: req.query.maxPrice
+      // if no minPrice, use 0
+      // if no maxPrice, use Infinity
+      $gte: req.query.minPrice || 0,
+      $lte: req.query.maxPrice || Infinity
     }
 
     const events = await Event.find(filterObject);
